@@ -1,6 +1,6 @@
 # Cohortwire iOS SDK
 
-The Swift package for the [Cohortwire](https://cohortwire.com) iOS SDK.
+The Swift package for the Cohortwire iOS SDK.
 
 ## Requirements
 
@@ -46,6 +46,8 @@ struct MyApp: App {
 
 With an app delegate, call it in `application(_:didFinishLaunchingWithOptions:)`.
 
+The SDK logs errors only. To see more while you integrate, pass `logLevel: .debug` (or `.info`); `.off` silences it.
+
 ## Customer user id
 
 Set your own id for the signed-in user, so events can be matched to your users. It is kept across launches; pass `nil` to clear it when the user signs out.
@@ -65,6 +67,35 @@ Cohortwire.shared.sendEvent(.CUSTOM, name: "onboarding_skipped")
 
 `EventType` lists the predefined events. For anything else use `.CUSTOM` with a `name` of 1 to 128 characters from `A-Z`, `a-z`, `0-9`, `-` and `_`. `parameters` takes JSON values: strings, numbers, booleans, arrays and dictionaries.
 
+## Install id and SDK status
+
+```swift
+let id = Cohortwire.shared.getCohortwireId()
+let disabled = Cohortwire.shared.isSdkDisabled()
+```
+
+`getCohortwireId()` returns the id of this install, a lowercase UUID, and works before `configure`. It is `nil` only when the app runs before the device is first unlocked after a restart; call it again later.
+
+`isSdkDisabled()` is `true` when Cohortwire has switched the SDK off for this session or rejected the API key. Events are ignored while it is.
+
+## Data the SDK collects
+
+Use this list for your privacy policy and your App Store privacy answers.
+
+| Data | Details |
+|---|---|
+| Cohortwire install id | A random UUID. It is stored in the app and in the keychain, so it survives a reinstall, and it syncs through iCloud Keychain to the user's other devices |
+| Vendor identifier (IDFV) | Sent with every event when the system provides it |
+| Customer user id | Only if you set one |
+| Events | The events you send, with their names and parameters, and automatic install and app open events |
+| App and device details | App bundle id and version, iOS version, device model and SDK version |
+| Install details | Sent once per install: whether it looks like a new install, a reinstall or an update, the signals behind that, and the App Store storefront country |
+| Country | Derived from the network connection when an event reaches our servers |
+
+The SDK does not read the advertising identifier (IDFA) and does not show the App Tracking Transparency prompt. Its privacy manifest is inside the framework.
+
+Don't put data in event parameters that you don't want sent to Cohortwire.
+
 ## "Upload Symbols Failed" warning
 
 Xcode may show this warning for `CohortwireSDK.framework` when you upload your app to App Store Connect. It doesn't block the upload.
@@ -72,6 +103,8 @@ Xcode may show this warning for `CohortwireSDK.framework` when you upload your a
 ## Support
 
 [support@tangotreelabs.com](mailto:support@tangotreelabs.com)
+
+To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## License
 
