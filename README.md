@@ -8,6 +8,30 @@ The Swift package for the Cohortwire iOS SDK.
 - Xcode 27 or later
 - A Cohortwire API key for your app
 
+## Integrate with an AI coding agent
+
+[doc/integration-guide.md](doc/integration-guide.md) walks an AI coding agent, such as Claude Code or Cursor, through adding the SDK to your app: checks, setup, the customer user id, an event plan for you to approve, and a report at the end. Paste this prompt into the agent, in your app's folder:
+
+```text
+Add the Cohortwire iOS SDK to this iOS app.
+1. Clone https://github.com/tangotreelabs/ios-cohortwire-sdk (git clone --depth 1) into a new
+   temporary folder outside this repository. If that fails, stop and show me the error.
+2. Read `doc/integration-guide.md` in the clone, and follow it step by step.
+   Stop where it says to stop, and ask me before you add any event.
+3. Delete the clone when you are done.
+```
+
+To review an existing integration without changing it:
+
+```text
+Review this app's Cohortwire integration. Clone https://github.com/tangotreelabs/ios-cohortwire-sdk
+(git clone --depth 1) into a new temporary folder outside this repository, read
+`doc/integration-guide.md` there, and check the app against it, including the "Before you finish"
+list. Change nothing in the app; list each problem with its file and line.
+```
+
+For a Flutter app, use the [Cohortwire Flutter plugin](https://pub.dev/packages/cohortwire) instead.
+
 ## Installation
 
 In Xcode, choose **File → Add Package Dependencies…**, enter
@@ -46,7 +70,7 @@ struct MyApp: App {
 
 With an app delegate, call it in `application(_:didFinishLaunchingWithOptions:)`.
 
-The SDK logs errors only. To see more while you integrate, pass `logLevel: .debug` (or `.info`); `.off` silences it.
+The SDK logs errors only. To see more while you integrate, pass `logLevel: .info`; `.off` silences it.
 
 ## Customer user id
 
