@@ -59,7 +59,7 @@ Ask these together, in one message:
 
 ## 3. Add the package
 
-The package is `https://github.com/tangotreelabs/ios-cohortwire-sdk`, the product is `CohortwireSDK`, and the version rule is up to the next minor version from `0.3.0`. Keep this rule. This guide describes that version. No account, key or token is needed to fetch it.
+The package is `https://github.com/tangotreelabs/ios-cohortwire-sdk`, the product is `CohortwireSDK`, and the version rule is up to the next minor version from `0.3.1`. Keep this rule. This guide describes that version. No account, key or token is needed to fetch it.
 
 - Add the product to the **app target** only, not to widgets, other extensions or test targets. A module that calls the SDK itself needs it too ([Local Swift packages](#local-swift-packages)).
 - If the app uses CocoaPods, leave its `Podfile` and pods as they are. There is no Cohortwire pod: add the Swift package next to the pods, to the app's own `.xcodeproj` and not to `Pods.xcodeproj`.
@@ -73,7 +73,7 @@ In `project.yml`, then run `xcodegen generate`:
 packages:
   ios-cohortwire-sdk:
     url: https://github.com/tangotreelabs/ios-cohortwire-sdk
-    minorVersion: 0.3.0
+    minorVersion: 0.3.1
 targets:
   MyApp:
     dependencies:
@@ -91,7 +91,7 @@ A module that calls the SDK itself needs the dependency in its own `Package.swif
 
 ```swift
 // in the package's dependencies
-.package(url: "https://github.com/tangotreelabs/ios-cohortwire-sdk", .upToNextMinor(from: "0.3.0"))
+.package(url: "https://github.com/tangotreelabs/ios-cohortwire-sdk", .upToNextMinor(from: "0.3.1"))
 // in the target's dependencies
 .product(name: "CohortwireSDK", package: "ios-cohortwire-sdk")
 ```
@@ -139,7 +139,7 @@ Make three new ids of 24 characters from `0-9` and `A-F` that are not in the fil
    			repositoryURL = "https://github.com/tangotreelabs/ios-cohortwire-sdk";
    			requirement = {
    				kind = upToNextMinorVersion;
-   				minimumVersion = 0.3.0;
+   				minimumVersion = 0.3.1;
    			};
    		};
    /* End XCRemoteSwiftPackageReference section */
@@ -159,7 +159,7 @@ Make three new ids of 24 characters from `0-9` and `A-F` that are not in the fil
 
 Run `plutil -lint <App>.xcodeproj/project.pbxproj`.
 
-If the edit does not work after one more try, restore your copy of the file and **stop**. Ask the person to add the package in Xcode: **File → Add Package Dependencies…**, the URL above, **Up to Next Minor Version** from `0.3.0`, and the `CohortwireSDK` library added to the app target. Go on when they have done it.
+If the edit does not work after one more try, restore your copy of the file and **stop**. Ask the person to add the package in Xcode: **File → Add Package Dependencies…**, the URL above, **Up to Next Minor Version** from `0.3.1`, and the `CohortwireSDK` library added to the app target. Go on when they have done it.
 
 ### Check that it builds
 
@@ -397,7 +397,7 @@ Finish with a report that has:
 ## Before you finish
 
 - [ ] Xcode 27 or later; iOS deployment target 15.0 or later
-- [ ] `CohortwireSDK` added with Swift Package Manager, up to the next minor version from `0.3.0`, to the app target and not to extensions; pods unchanged
+- [ ] `CohortwireSDK` added with Swift Package Manager, up to the next minor version from `0.3.1`, to the app target and not to extensions; pods unchanged
 - [ ] `configure` called in one place, early in launch, and not in extensions
 - [ ] No key in Swift source or committed files, unless the person agreed
 - [ ] Customer user id set on sign-in and session restore, cleared on sign-out

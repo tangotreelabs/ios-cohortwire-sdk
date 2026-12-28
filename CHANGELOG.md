@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Fewer and shorter log messages, mainly at `logLevel: .debug`.
+- New [integration guide](doc/integration-guide.md) for AI coding agents, with prompts in the README.
+- No changes to the API or its behaviour.
+
 ## 0.3.0
 
 First public release.

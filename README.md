@@ -40,12 +40,12 @@ In Xcode, choose **File → Add Package Dependencies…**, enter
 https://github.com/tangotreelabs/ios-cohortwire-sdk
 ```
 
-choose the dependency rule **Up to Next Minor Version** from `0.3.0`, and add the `CohortwireSDK` library to your app target.
+choose the dependency rule **Up to Next Minor Version** from `0.3.1`, and add the `CohortwireSDK` library to your app target.
 
 In a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/tangotreelabs/ios-cohortwire-sdk", .upToNextMinor(from: "0.3.0"))
+.package(url: "https://github.com/tangotreelabs/ios-cohortwire-sdk", .upToNextMinor(from: "0.3.1"))
 ```
 
 ## Configure
